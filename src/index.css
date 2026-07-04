@@ -1,0 +1,345 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+/* ══════════════════════════════════════════════════════════════
+   THEME VARIABLES
+══════════════════════════════════════════════════════════════ */
+:host, :root {
+  /* Spacing */
+  --spacing-card-padding: 24px;
+  --spacing-card-margin: 24px;
+
+  /* Font sizes */
+  --font-size-title: 32px;
+  --font-size-section: 18px;
+  --font-size-body: 16px;
+  --font-size-code: 15px;
+  --font-size-caption: 13px;
+  --line-height-base: 1.6;
+
+  /* Theme: Dark (Default) */
+  --bg-base:     #0d1117;
+  --bg-surface:  #161b22;
+  --bg-hover:    #1c2128;
+  --bg-editor:   #0d1117;
+
+  --border:       rgba(48, 54, 61, 1);
+  --border-hover: rgba(64, 72, 81, 1);
+
+  --text-primary:   #e6edf3;
+  --text-secondary: #8d96a0;
+  --text-muted:     #484f58;
+
+  --accent:       #2f81f7;
+  --accent-hover: #1f6feb;
+
+  --scrollbar-thumb: rgba(48, 54, 61, 0.8);
+  --scrollbar-hover: rgba(64, 72, 81, 0.8);
+
+  color-scheme: dark;
+}
+
+/* Light Theme */
+[data-theme="light"] {
+  --bg-base:     #ffffff;
+  --bg-surface:  #f6f8fa;
+  --bg-hover:    #eaeef2;
+  --bg-editor:   #f6f8fa;
+
+  --border:       rgba(208, 215, 222, 1);
+  --border-hover: rgba(174, 185, 194, 1);
+
+  --text-primary:   #1f2328;
+  --text-secondary: #656d76;
+  --text-muted:     #9ea7b0;
+
+  --accent:       #0969da;
+  --accent-hover: #0550ae;
+
+  --scrollbar-thumb: rgba(208, 215, 222, 0.8);
+  --scrollbar-hover: rgba(174, 185, 194, 0.8);
+
+  color-scheme: light;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   BASE RESET & LAYOUTS
+══════════════════════════════════════════════════════════════ */
+body.codebridge-active {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+  background: var(--bg-base) !important;
+}
+
+/* Hide original CF elements */
+body.codebridge-active #header,
+body.codebridge-active #footer,
+body.codebridge-active #sidebar,
+body.codebridge-active .second-level-menu,
+body.codebridge-active .roundbox.menu-box,
+body.codebridge-active .content-with-sidebar > div:not(#body):not(#codebridge-root),
+body.codebridge-active .problemindexholder,
+body.codebridge-active .problem-statement,
+body.codebridge-active #pageContent > .content-with-sidebar > #body > *:not(#codebridge-cf-sink):not(#codebridge-root) {
+  display: none !important;
+}
+
+body.codebridge-active .content-with-sidebar {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  max-width: none !important;
+}
+
+#codebridge-cf-sink {
+  position: absolute !important;
+  width: 0 !important;
+  height: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+  visibility: hidden !important;
+  top: -9999px !important;
+  left: -9999px !important;
+}
+
+/* ── CodeBridge Absolute Viewport Root ─────────────────────── */
+#codebridge-root {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 999999 !important;
+  background-color: var(--bg-base) !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+/* ── CodeBridge Workspace Styles ──────────────────────────── */
+.cb-workspace-container {
+  font-family: 'Inter', system-ui, sans-serif;
+  color: var(--text-primary);
+  background-color: var(--bg-base);
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Scrollbar styles */
+.cb-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.cb-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.cb-scrollbar::-webkit-scrollbar-thumb {
+  background: var(--scrollbar-thumb);
+  border-radius: 99px;
+}
+.cb-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: var(--scrollbar-hover);
+}
+
+/* Typography styles matching constraints */
+.cb-title {
+  font-size: var(--font-size-title);
+  line-height: 1.2;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.cb-section-title {
+  font-size: var(--font-size-section);
+  line-height: 1.4;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.cb-body-text {
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-base);
+  color: var(--text-secondary);
+}
+
+.cb-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: var(--font-size-code);
+  line-height: 1.5;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  padding: 12px 18px;
+  border-radius: 8px;
+  color: var(--text-primary);
+  overflow-x: auto;
+}
+
+.cb-caption {
+  font-size: var(--font-size-caption);
+  line-height: 1.4;
+  color: var(--text-muted);
+}
+
+/* Layout elements */
+.cb-card {
+  padding: var(--spacing-card-padding);
+  margin-bottom: var(--spacing-card-margin);
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.cb-card:hover {
+  border-color: var(--border-hover);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Navigation layout classes */
+.cb-nav-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.cb-nav-button:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.cb-toggle-container {
+  display: flex;
+  background: var(--bg-hover);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 2px;
+  gap: 2px;
+}
+
+.cb-toggle-btn {
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  color: var(--text-secondary);
+  border: none;
+  background: transparent;
+  transition: all 0.15s ease;
+}
+
+.cb-toggle-btn:hover {
+  color: var(--text-primary);
+}
+
+.cb-toggle-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* ══════════════════════════════════════════════════════════════
+   ADOPTED COMPONENT OVERRIDES
+══════════════════════════════════════════════════════════════ */
+.cb-select-slot select {
+  background-color: var(--bg-hover) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 6px !important;
+  padding: 6px 12px !important;
+  font-size: 13px !important;
+  font-weight: 600 !important;
+  outline: none !important;
+  cursor: pointer !important;
+  transition: all 0.15s ease !important;
+  box-shadow: none !important;
+}
+
+.cb-select-slot select:hover {
+  border-color: var(--border-hover) !important;
+  background-color: var(--bg-surface) !important;
+}
+
+.cb-submit-slot input[type="submit"],
+.cb-submit-slot button {
+  background-color: #22c55e !important;
+  color: #ffffff !important;
+  border: none !important;
+  border-radius: 6px !important;
+  padding: 6px 16px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  cursor: pointer !important;
+  transition: background-color 0.15s ease !important;
+}
+
+.cb-submit-slot input[type="submit"]:hover,
+.cb-submit-slot button:hover {
+  background-color: #16a34a !important;
+}
+
+/* ── Ace Editor Overrides ─────────────────────────────────── */
+.ace_editor {
+  background-color: var(--bg-editor) !important;
+  color: var(--text-primary) !important;
+  font-family: 'JetBrains Mono', monospace !important;
+  font-size: var(--font-size-code) !important;
+}
+
+.ace_gutter {
+  background-color: var(--bg-surface) !important;
+  color: var(--text-muted) !important;
+  border-right: 1px solid var(--border) !important;
+}
+
+.ace_content {
+  background-color: var(--bg-editor) !important;
+}
+
+.ace_keyword {
+  color: #ff7b72 !important;
+}
+[data-theme="light"] .ace_keyword {
+  color: #cf222e !important;
+}
+
+.ace_string {
+  color: #a5d6ff !important;
+}
+[data-theme="light"] .ace_string {
+  color: #0a3069 !important;
+}
+
+.ace_comment {
+  color: #8b949e !important;
+}
+[data-theme="light"] .ace_comment {
+  color: #6e7781 !important;
+}
+
+.ace_variable {
+  color: #ffa657 !important;
+}
+[data-theme="light"] .ace_variable {
+  color: #953800 !important;
+}
+
+.ace_cursor {
+  color: var(--text-primary) !important;
+}
+
+.ace_marker-layer .ace_active-line {
+  background-color: var(--bg-hover) !important;
+}
